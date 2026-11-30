@@ -1,7 +1,7 @@
 {
   "name": "@gnomonic/brand",
-  "version": "1.0.0",
-  "description": "Gnomonic's logo, symbol, wordmark, app icons and palette: the one source for every Gnomonic app.",
+  "version": "2.0.0",
+  "description": "Logos, icons and palettes for Gnomonic and its products (Teamstead): the one source for every Gnomonic app.",
   "private": true,
   "type": "module",
   "sideEffects": false,
@@ -10,8 +10,18 @@
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     },
-    "./svg/*": "./svg/*",
-    "./png/*": "./png/*",
+    "./gnomonic": {
+      "types": "./dist/gnomonic/index.d.ts",
+      "import": "./dist/gnomonic/index.js"
+    },
+    "./teamstead": {
+      "types": "./dist/teamstead/index.d.ts",
+      "import": "./dist/teamstead/index.js"
+    },
+    "./gnomonic/svg/*": "./gnomonic/svg/*",
+    "./gnomonic/png/*": "./gnomonic/png/*",
+    "./teamstead/svg/*": "./teamstead/svg/*",
+    "./teamstead/png/*": "./teamstead/png/*",
     "./package.json": "./package.json"
   },
   "bin": {
@@ -19,15 +29,16 @@
   },
   "files": [
     "dist",
-    "svg",
-    "png",
+    "gnomonic",
+    "teamstead",
     "bin"
   ],
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
     "check": "tsc && git diff --exit-code -- dist",
-    "test": "node --test test/"
+    "test": "node --test test/",
+    "art": "node scripts/teamstead-art.mjs"
   },
   "peerDependencies": {
     "react": ">=18"
