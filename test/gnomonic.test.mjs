@@ -4,9 +4,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { AppIcon, Lockup, Mark, Wordmark } from "../dist/index.js";
+import { AppIcon, Lockup, Mark, Wordmark } from "../dist/gnomonic/index.js";
 
-const svg = (p) => readFileSync(new URL(`../svg/${p}`, import.meta.url), "utf8");
+const svg = (p) => readFileSync(new URL(`../gnomonic/svg/${p}`, import.meta.url), "utf8");
 const paths = (s) => [...s.matchAll(/ d="([^"]+)"/g)].map((m) => m[1]).sort();
 const html = (el) => renderToStaticMarkup(el);
 

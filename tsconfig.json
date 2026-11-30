@@ -7,9 +7,15 @@
     "strict": true,
     "declaration": true,
     "outDir": "dist",
-    "rootDir": "src",
+    "rootDir": ".",
     "skipLibCheck": true,
     "newLine": "lf"
   },
-  "include": ["src"]
+  "include": [
+    "index.ts",
+    "gnomonic/*.ts",
+    "gnomonic/*.tsx",
+    "teamstead/*.ts",
+    "teamstead/*.tsx"
+  ]
 }

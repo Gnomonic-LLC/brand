@@ -115,7 +115,7 @@ export function AppIcon({ size = 64, theme = "dark", fullBleed = false, title, .
   fullBleed?: boolean;
 }) {
   const t = ICONS[theme];
-  const rx = fullBleed ? 0 : 22.4;
+  const rx = fullBleed ? undefined : 22.4;
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" {...a11y(title)} {...rest}>
       {t.border && !fullBleed

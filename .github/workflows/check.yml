@@ -18,6 +18,6 @@ jobs:
         with:
           node-version: lts/*
       - run: npm ci
-      # Apps install this repo from a git tag and use dist/ as committed, so dist must match src.
+      # Apps install this repo from a git tag and use dist/ as committed, so dist must match the source.
       - run: npm run check
       - run: npm test
