@@ -1,4 +1,4 @@
-// The drawings, copied from the master files in gnomonic/svg/. If a master changes, change it here too.
+// The drawings, copied from the master files in svg/ (this folder). If a master changes, change it here too.
 
 /** The symbol, on a 100 x 60 grid, stroke 14. Two-colour: the frame plus a separate crossbar. */
 export const SYMBOL = {

@@ -8,8 +8,9 @@ icons and palettes. The admin console, the website and every app take their logo
 | Gnomonic (the company) | `gnomonic/` | `@gnomonic/brand` or `@gnomonic/brand/gnomonic` |
 | Teamstead, by Gnomonic | `teamstead/` | `@gnomonic/brand/teamstead` |
 
-Each brand folder holds the owner's asset pack as delivered: `svg/` (master vector files),
-`png/` (raster exports) and `README.txt` (that brand's colours, type and rules).
+Everything for a brand is in its one folder: the owner's asset pack as delivered (`svg/` master
+vector files, `png/` raster exports, `README.txt` with that brand's colours, type and rules) and
+the brand's components (`index.tsx`).
 
 ## Use it in an app
 
@@ -67,18 +68,18 @@ Each brand's `README.txt` has its full rules. In short:
 
 | | |
 |---|---|
-| `gnomonic/`, `teamstead/` | Each brand's asset pack: `svg/`, `png/`, `README.txt`. |
-| `src/<brand>/` | That brand's components and palette. |
-| `dist/` | Built from `src/` and committed, because apps install from git. |
-| `scripts/teamstead-art.mjs` | Reads Teamstead's outlined type from its SVGs into `src/teamstead/art.ts`. |
+| `gnomonic/`, `teamstead/` | One folder per brand: `svg/`, `png/`, `README.txt`, and its components (`index.tsx`). |
+| `index.ts` | The default entry point, which is Gnomonic's. |
+| `dist/` | Built from the `.ts` files and committed, because apps install from git. |
+| `scripts/teamstead-art.mjs` | Reads Teamstead's outlined type from its SVGs into `teamstead/art.ts`. |
 | `bin/icons.mjs` | The tab-icon copier. |
 | `test/` | Renders every component and checks it against the brand's SVGs. |
 
 ## Changing a logo, or adding a brand
 
 1. Replace the brand's folder with the new pack (or add a new folder for a new brand).
-2. Update `src/<brand>/` to match. For Teamstead, run `npm run art`. A new brand gets its own
-   `src/<brand>/index.tsx`, an entry in `package.json` `exports`, its icons in `bin/icons.mjs`,
+2. Update the brand's `.ts` files to match. For Teamstead, run `npm run art`. A new brand gets its own
+   `<brand>/index.tsx`, an entry in `package.json` `exports`, its icons in `bin/icons.mjs`,
    and a test.
 3. `npm run build`, then `npm test`.
 4. Open a pull request. When it is merged, tag a new version (`v2.1.0`, or `v3.0.0` if a prop

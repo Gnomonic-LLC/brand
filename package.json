@@ -29,8 +29,12 @@
   },
   "files": [
     "dist",
-    "gnomonic",
-    "teamstead",
+    "gnomonic/svg",
+    "gnomonic/png",
+    "gnomonic/README.txt",
+    "teamstead/svg",
+    "teamstead/png",
+    "teamstead/README.txt",
     "bin"
   ],
   "scripts": {
