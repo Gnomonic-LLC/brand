@@ -40,7 +40,9 @@ Each brand also exports its palette as `colors`.
 - **Gnomonic:** `Wordmark variant="compact"` for small spaces; `Lockup` is stacked. The copper
   bar follows the Mantine theme's copper. App icon themes: dark, light, copper, ink.
 - **Teamstead:** `Lockup` is horizontal with the BY GNOMONIC tagline; `tagline={false}` drops it,
-  `layout="stacked"` stacks it. Gold and the tagline grey switch for dark mode by themselves.
+  `layout="stacked"` stacks it (the stacked lockup always has the tagline). Gold and the tagline
+  grey switch for dark mode by themselves, following the page's `color-scheme` (Mantine sets it;
+  elsewhere set it on `<html>`); older browsers keep the light colours.
   App icon themes: dark (primary), light, gold.
 
 The files are there too, for example `@gnomonic/brand/teamstead/svg/symbol/teamstead-symbol-light.svg`.

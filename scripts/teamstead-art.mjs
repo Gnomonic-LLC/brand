@@ -10,24 +10,30 @@ const dir = new URL("../teamstead/svg/", import.meta.url);
 // The light versions' colors, and the role each one plays.
 const ROLES = { "#26292E": "ink", "#55565A": "muted" };
 
-function read(file) {
+// Reads one master: its viewBox and exactly the paths named in `roles`, or stops with an error.
+function read(file, roles) {
   const s = readFileSync(new URL(file, dir), "utf8");
   const viewBox = s.match(/viewBox="([^"]+)"/)[1];
   const out = { viewBox };
-  for (const [, fill, d] of s.matchAll(/<path fill="([^"]+)" d="([^"]+)"/g)) {
-    const role = ROLES[fill.toUpperCase()];
-    if (!role) throw new Error(`${file}: unknown path color ${fill}`);
+  // Every <path>, whatever the order of its attributes. The <rect>s are the mark, drawn in code.
+  for (const [tag] of s.matchAll(/<path\b[^>]*>/g)) {
+    const fill = tag.match(/\sfill="([^"]+)"/)?.[1];
+    const d = tag.match(/\sd="([^"]+)"/)?.[1];
+    const role = fill && ROLES[fill.toUpperCase()];
+    if (!role || !d) throw new Error(`${file}: a path this script doesn't know: ${tag.slice(0, 80)}`);
+    if (!roles.includes(role)) throw new Error(`${file}: an unexpected ${role} path`);
     if (out[role]) throw new Error(`${file}: two ${role} paths`);
     out[role] = d;
   }
+  for (const role of roles) if (!out[role]) throw new Error(`${file}: no ${role} path`);
   return out;
 }
 
 const art = {
-  wordmark: read("wordmark/teamstead-wordmark-ink.svg"),
-  horizontal: read("lockup/teamstead-horizontal-light.svg"),
-  horizontalTagline: read("lockup/teamstead-horizontal-tagline-light.svg"),
-  stacked: read("lockup/teamstead-stacked-light.svg"),
+  wordmark: read("wordmark/teamstead-wordmark-ink.svg", ["ink"]),
+  horizontal: read("lockup/teamstead-horizontal-light.svg", ["ink"]),
+  horizontalTagline: read("lockup/teamstead-horizontal-tagline-light.svg", ["ink", "muted"]),
+  stacked: read("lockup/teamstead-stacked-light.svg", ["ink", "muted"]),
 };
 
 writeFileSync(

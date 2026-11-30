@@ -26,12 +26,17 @@ const BRANDS = {
   ],
 };
 
+// Takes --brand teamstead or --brand=teamstead, and one folder.
 const args = process.argv.slice(2);
 let brand = "gnomonic";
-const at = args.indexOf("--brand");
-if (at !== -1) [, brand] = args.splice(at, 2);
-if (!BRANDS[brand]) {
-  console.error(`Unknown brand "${brand}". Brands: ${Object.keys(BRANDS).join(", ")}`);
+const at = args.findIndex((a) => a === "--brand" || a.startsWith("--brand="));
+if (at !== -1) {
+  const [flag] = args.splice(at, 1);
+  brand = flag.includes("=") ? flag.slice("--brand=".length) : args.splice(at, 1)[0];
+}
+if (!brand || !Object.hasOwn(BRANDS, brand)) {
+  const problem = brand ? `Unknown brand "${brand}".` : "--brand needs a name.";
+  console.error(`${problem} Brands: ${Object.keys(BRANDS).join(", ")}`);
   process.exit(1);
 }
 

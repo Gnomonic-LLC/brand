@@ -40,6 +40,7 @@ test("Lockups match the lockup masters", () => {
     [{}, "lockup/teamstead-horizontal-tagline-light.svg"],
     [{ tagline: false }, "lockup/teamstead-horizontal-light.svg"],
     [{ layout: "stacked" }, "lockup/teamstead-stacked-light.svg"],
+    [{ tone: "mono" }, "lockup/teamstead-horizontal-tagline-ink.svg"],
   ];
   for (const [props, file] of cases) {
     const out = html(h(Lockup, props));
@@ -60,4 +61,15 @@ test("AppIcon matches the app icon masters", () => {
 test("a title names the logo; without one it is hidden", () => {
   assert.match(html(h(Lockup, { title: "Teamstead" })), /role="img" aria-label="Teamstead"/);
   assert.match(html(h(Mark)), /aria-hidden="true"/);
+});
+
+test("gold and the tagline grey have a plain fill, and switch for dark mode only where supported", () => {
+  const out = html(h(Lockup));
+  assert.match(out, /fill="#B57A00" class="teamstead-gold"/);
+  assert.match(out, /fill="#55565A" class="teamstead-muted"/);
+  assert.match(out, /@supports \(color:light-dark\(#000,#fff\)\)\{[^}]*light-dark\(#B57A00,#F2B705\)/);
+  // One colour, or a color passed in, needs no stylesheet.
+  assert.doesNotMatch(html(h(Lockup, { tone: "mono" })), /<style>/);
+  assert.match(html(h(Mark, { accent: "red" })), /style="fill:red"/);
+  assert.doesNotMatch(html(h(Mark, { accent: "red" })), /<style>/);
 });

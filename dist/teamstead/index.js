@@ -11,27 +11,44 @@ export const colors = {
     darkBackground: "#1A1C20",
     iconTile: "#26292E",
 };
-export const GOLD = `var(--teamstead-gold, light-dark(${colors.gold}, ${colors.darkGold}))`;
-export const MUTED = `var(--teamstead-muted, light-dark(${colors.muted}, ${colors.darkMuted}))`;
+/** The default accent: gold, switching for dark mode. Pass any color as `accent` instead. */
+export const GOLD = "teamstead-gold";
+const MUTED = "teamstead-muted";
+// The switching stylesheet. The same rules in every logo on a page are harmless.
+const STYLE = `.teamstead-gold{fill:var(--teamstead-gold,${colors.gold})}` +
+    `.teamstead-muted{fill:var(--teamstead-muted,${colors.muted})}` +
+    `@supports (color:light-dark(#000,#fff)){` +
+    `.teamstead-gold{fill:var(--teamstead-gold,light-dark(${colors.gold},${colors.darkGold}))}` +
+    `.teamstead-muted{fill:var(--teamstead-muted,light-dark(${colors.muted},${colors.darkMuted}))}}`;
 /** App icons at this many pixels and below use the simplified mark. */
 export const SIMPLE_AT_OR_BELOW = 32;
 function a11y(title) {
     return title ? { role: "img", "aria-label": title } : { "aria-hidden": true };
 }
-// Colors go in style, so CSS functions (var, light-dark) work in every browser.
-const fill = (color) => ({ style: { fill: color } });
+// How a shape is painted: currentColor, the switching gold or grey (a plain fill plus the
+// class), or a color passed in (in style, so CSS functions such as var() work).
+function paint(color) {
+    if (color === "currentColor")
+        return { fill: color };
+    if (color === GOLD)
+        return { fill: colors.gold, className: GOLD };
+    if (color === MUTED)
+        return { fill: colors.muted, className: MUTED };
+    return { style: { fill: color } };
+}
 /** The column mark on its 100 x 90 grid: a top bar, a centre column, two gold columns. */
 function MarkShape({ ink, accent }) {
-    return (_jsxs(_Fragment, { children: [_jsx("rect", { width: "100", height: "17", rx: "8.5", ...fill(ink) }), _jsx("rect", { x: "41.5", y: "24", width: "17", height: "66", rx: "8.5", ...fill(ink) }), _jsx("rect", { x: "13", y: "24", width: "17", height: "42", rx: "8.5", ...fill(accent) }), _jsx("rect", { x: "70", y: "24", width: "17", height: "42", rx: "8.5", ...fill(accent) })] }));
+    return (_jsxs(_Fragment, { children: [_jsx("rect", { width: "100", height: "17", rx: "8.5", ...paint(ink) }), _jsx("rect", { x: "41.5", y: "24", width: "17", height: "66", rx: "8.5", ...paint(ink) }), _jsx("rect", { x: "13", y: "24", width: "17", height: "42", rx: "8.5", ...paint(accent) }), _jsx("rect", { x: "70", y: "24", width: "17", height: "42", rx: "8.5", ...paint(accent) })] }));
 }
 /** The symbol alone. `size` is its width in pixels. `tone="mono"` is one colour. */
 export function Mark({ size = 64, tone = "color", accent = GOLD, title, ...rest }) {
-    return (_jsx("svg", { width: size, height: (size * 90) / 100, viewBox: "0 0 100 90", ...a11y(title), ...rest, children: _jsx(MarkShape, { ink: "currentColor", accent: tone === "mono" ? "currentColor" : accent }) }));
+    const a = tone === "mono" ? "currentColor" : accent;
+    return (_jsxs("svg", { width: size, height: (size * 90) / 100, viewBox: "0 0 100 90", ...a11y(title), ...rest, children: [a === GOLD && _jsx("style", { children: STYLE }), _jsx(MarkShape, { ink: "currentColor", accent: a })] }));
 }
 /** TEAMSTEAD alone, one colour. `height` in pixels. */
 export function Wordmark({ height = 16, title, ...rest }) {
     const [, , w, h] = ART.wordmark.viewBox.split(" ").map(Number);
-    return (_jsx("svg", { width: (height * w) / h, height: height, viewBox: ART.wordmark.viewBox, ...a11y(title), ...rest, children: _jsx("path", { d: ART.wordmark.ink, ...fill("currentColor") }) }));
+    return (_jsx("svg", { width: (height * w) / h, height: height, viewBox: ART.wordmark.viewBox, ...a11y(title), ...rest, children: _jsx("path", { d: ART.wordmark.ink, fill: "currentColor" }) }));
 }
 /**
  * The lockup. "horizontal" (the primary one) has the BY GNOMONIC tagline unless
@@ -41,7 +58,9 @@ export function Lockup({ layout = "horizontal", tagline = true, height = 40, ton
     const art = layout === "stacked" ? ART.stacked : tagline ? ART.horizontalTagline : ART.horizontal;
     const [, , w, h] = art.viewBox.split(" ").map(Number);
     const mono = tone === "mono";
-    return (_jsxs("svg", { width: (height * w) / h, height: height, viewBox: art.viewBox, ...a11y(title), ...rest, children: [_jsx("g", { transform: layout === "stacked" ? "translate(151 0)" : undefined, children: _jsx(MarkShape, { ink: "currentColor", accent: mono ? "currentColor" : accent }) }), _jsx("path", { d: art.ink, ...fill("currentColor") }), "muted" in art && _jsx("path", { d: art.muted, ...fill(mono ? "currentColor" : MUTED) })] }));
+    const a = mono ? "currentColor" : accent;
+    const hasTagline = "muted" in art;
+    return (_jsxs("svg", { width: (height * w) / h, height: height, viewBox: art.viewBox, ...a11y(title), ...rest, children: [!mono && (a === GOLD || hasTagline) && _jsx("style", { children: STYLE }), _jsx("g", { transform: layout === "stacked" ? "translate(151 0)" : undefined, children: _jsx(MarkShape, { ink: "currentColor", accent: a }) }), _jsx("path", { d: art.ink, fill: "currentColor" }), hasTagline && _jsx("path", { d: art.muted, ...paint(mono ? "currentColor" : MUTED) })] }));
 }
 const ICONS = {
     dark: { bg: colors.iconTile, fg: colors.white, accent: colors.darkGold },

@@ -1,8 +1,12 @@
 // Teamstead's logo, "by Gnomonic", as React components: import from "@gnomonic/brand/teamstead".
 // Plain <svg>, no styling library. Ink parts are drawn in currentColor, so they follow the
-// text color. Gold and the tagline grey switch between their light and dark values with CSS
-// light-dark(), which follows the page's color-scheme (Mantine sets it); --teamstead-gold and
-// --teamstead-muted override them. App icons have fixed colors, as icons do.
+// text color. App icons have fixed colors, as icons do.
+//
+// Gold and the tagline grey: each shape has the light value as a plain fill, so it is right in
+// every browser. Where the browser supports CSS light-dark(), a small stylesheet in the svg
+// switches them to the dark values when the page's color-scheme is dark (Mantine sets
+// color-scheme; a page without Mantine sets it on <html>). --teamstead-gold and
+// --teamstead-muted override them.
 //
 // Pass `title` to name the logo for screen readers; without it the logo is hidden from them.
 // Any other <svg> prop passes through.
@@ -25,8 +29,17 @@ export const colors = {
   iconTile: "#26292E",
 } as const;
 
-export const GOLD = `var(--teamstead-gold, light-dark(${colors.gold}, ${colors.darkGold}))`;
-export const MUTED = `var(--teamstead-muted, light-dark(${colors.muted}, ${colors.darkMuted}))`;
+/** The default accent: gold, switching for dark mode. Pass any color as `accent` instead. */
+export const GOLD = "teamstead-gold";
+const MUTED = "teamstead-muted";
+
+// The switching stylesheet. The same rules in every logo on a page are harmless.
+const STYLE =
+  `.teamstead-gold{fill:var(--teamstead-gold,${colors.gold})}` +
+  `.teamstead-muted{fill:var(--teamstead-muted,${colors.muted})}` +
+  `@supports (color:light-dark(#000,#fff)){` +
+  `.teamstead-gold{fill:var(--teamstead-gold,light-dark(${colors.gold},${colors.darkGold}))}` +
+  `.teamstead-muted{fill:var(--teamstead-muted,light-dark(${colors.muted},${colors.darkMuted}))}}`;
 
 /** App icons at this many pixels and below use the simplified mark. */
 export const SIMPLE_AT_OR_BELOW = 32;
@@ -38,17 +51,23 @@ function a11y(title?: string) {
   return title ? { role: "img", "aria-label": title } : { "aria-hidden": true as const };
 }
 
-// Colors go in style, so CSS functions (var, light-dark) work in every browser.
-const fill = (color: string): { style: CSSProperties } => ({ style: { fill: color } });
+// How a shape is painted: currentColor, the switching gold or grey (a plain fill plus the
+// class), or a color passed in (in style, so CSS functions such as var() work).
+function paint(color: string): { fill?: string; className?: string; style?: CSSProperties } {
+  if (color === "currentColor") return { fill: color };
+  if (color === GOLD) return { fill: colors.gold, className: GOLD };
+  if (color === MUTED) return { fill: colors.muted, className: MUTED };
+  return { style: { fill: color } };
+}
 
 /** The column mark on its 100 x 90 grid: a top bar, a centre column, two gold columns. */
 function MarkShape({ ink, accent }: { ink: string; accent: string }) {
   return (
     <>
-      <rect width="100" height="17" rx="8.5" {...fill(ink)} />
-      <rect x="41.5" y="24" width="17" height="66" rx="8.5" {...fill(ink)} />
-      <rect x="13" y="24" width="17" height="42" rx="8.5" {...fill(accent)} />
-      <rect x="70" y="24" width="17" height="42" rx="8.5" {...fill(accent)} />
+      <rect width="100" height="17" rx="8.5" {...paint(ink)} />
+      <rect x="41.5" y="24" width="17" height="66" rx="8.5" {...paint(ink)} />
+      <rect x="13" y="24" width="17" height="42" rx="8.5" {...paint(accent)} />
+      <rect x="70" y="24" width="17" height="42" rx="8.5" {...paint(accent)} />
     </>
   );
 }
@@ -59,9 +78,11 @@ export function Mark({ size = 64, tone = "color", accent = GOLD, title, ...rest 
   tone?: "color" | "mono";
   accent?: string;
 }) {
+  const a = tone === "mono" ? "currentColor" : accent;
   return (
     <svg width={size} height={(size * 90) / 100} viewBox="0 0 100 90" {...a11y(title)} {...rest}>
-      <MarkShape ink="currentColor" accent={tone === "mono" ? "currentColor" : accent} />
+      {a === GOLD && <style>{STYLE}</style>}
+      <MarkShape ink="currentColor" accent={a} />
     </svg>
   );
 }
@@ -71,18 +92,21 @@ export function Wordmark({ height = 16, title, ...rest }: SvgProps & Named & { h
   const [, , w, h] = ART.wordmark.viewBox.split(" ").map(Number);
   return (
     <svg width={(height * w) / h} height={height} viewBox={ART.wordmark.viewBox} {...a11y(title)} {...rest}>
-      <path d={ART.wordmark.ink} {...fill("currentColor")} />
+      <path d={ART.wordmark.ink} fill="currentColor" />
     </svg>
   );
 }
+
+type LockupLayout =
+  | { layout?: "horizontal"; tagline?: boolean }
+  // The stacked lockup always has the tagline.
+  | { layout: "stacked"; tagline?: true };
 
 /**
  * The lockup. "horizontal" (the primary one) has the BY GNOMONIC tagline unless
  * `tagline={false}`; "stacked" always has it. `height` in pixels. `tone="mono"` is one colour.
  */
-export function Lockup({ layout = "horizontal", tagline = true, height = 40, tone = "color", accent = GOLD, title, ...rest }: SvgProps & Named & {
-  layout?: "horizontal" | "stacked";
-  tagline?: boolean;
+export function Lockup({ layout = "horizontal", tagline = true, height = 40, tone = "color", accent = GOLD, title, ...rest }: SvgProps & Named & LockupLayout & {
   height?: number;
   tone?: "color" | "mono";
   accent?: string;
@@ -90,13 +114,16 @@ export function Lockup({ layout = "horizontal", tagline = true, height = 40, ton
   const art = layout === "stacked" ? ART.stacked : tagline ? ART.horizontalTagline : ART.horizontal;
   const [, , w, h] = art.viewBox.split(" ").map(Number);
   const mono = tone === "mono";
+  const a = mono ? "currentColor" : accent;
+  const hasTagline = "muted" in art;
   return (
     <svg width={(height * w) / h} height={height} viewBox={art.viewBox} {...a11y(title)} {...rest}>
+      {!mono && (a === GOLD || hasTagline) && <style>{STYLE}</style>}
       <g transform={layout === "stacked" ? "translate(151 0)" : undefined}>
-        <MarkShape ink="currentColor" accent={mono ? "currentColor" : accent} />
+        <MarkShape ink="currentColor" accent={a} />
       </g>
-      <path d={art.ink} {...fill("currentColor")} />
-      {"muted" in art && <path d={art.muted} {...fill(mono ? "currentColor" : MUTED)} />}
+      <path d={art.ink} fill="currentColor" />
+      {hasTagline && <path d={art.muted} {...paint(mono ? "currentColor" : MUTED)} />}
     </svg>
   );
 }

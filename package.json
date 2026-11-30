@@ -40,7 +40,7 @@
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
-    "check": "tsc && git diff --exit-code -- dist",
+    "check": "tsc && node scripts/check-dist.mjs",
     "test": "node --test test/",
     "art": "node scripts/teamstead-art.mjs"
   },

@@ -10,8 +10,8 @@ export declare const colors: {
     readonly darkBackground: "#1A1C20";
     readonly iconTile: "#26292E";
 };
-export declare const GOLD: string;
-export declare const MUTED: string;
+/** The default accent: gold, switching for dark mode. Pass any color as `accent` instead. */
+export declare const GOLD = "teamstead-gold";
 /** App icons at this many pixels and below use the simplified mark. */
 export declare const SIMPLE_AT_OR_BELOW = 32;
 type SvgProps = Omit<SVGProps<SVGSVGElement>, "children" | "viewBox" | "title">;
@@ -28,13 +28,18 @@ export declare function Mark({ size, tone, accent, title, ...rest }: SvgProps & 
 export declare function Wordmark({ height, title, ...rest }: SvgProps & Named & {
     height?: number;
 }): import("react").JSX.Element;
+type LockupLayout = {
+    layout?: "horizontal";
+    tagline?: boolean;
+} | {
+    layout: "stacked";
+    tagline?: true;
+};
 /**
  * The lockup. "horizontal" (the primary one) has the BY GNOMONIC tagline unless
  * `tagline={false}`; "stacked" always has it. `height` in pixels. `tone="mono"` is one colour.
  */
-export declare function Lockup({ layout, tagline, height, tone, accent, title, ...rest }: SvgProps & Named & {
-    layout?: "horizontal" | "stacked";
-    tagline?: boolean;
+export declare function Lockup({ layout, tagline, height, tone, accent, title, ...rest }: SvgProps & Named & LockupLayout & {
     height?: number;
     tone?: "color" | "mono";
     accent?: string;
