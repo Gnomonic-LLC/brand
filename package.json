@@ -1,0 +1,42 @@
+{
+  "name": "@gnomonic/brand",
+  "version": "1.0.0",
+  "description": "Gnomonic's logo, symbol, wordmark, app icons and palette: the one source for every Gnomonic app.",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./svg/*": "./svg/*",
+    "./png/*": "./png/*",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "gnomonic-brand-icons": "bin/icons.mjs"
+  },
+  "files": [
+    "dist",
+    "svg",
+    "png",
+    "bin"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "check": "tsc && git diff --exit-code -- dist",
+    "test": "node --test test/"
+  },
+  "peerDependencies": {
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.3.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.3.1",
+    "typescript": "^5.6.0"
+  }
+}
