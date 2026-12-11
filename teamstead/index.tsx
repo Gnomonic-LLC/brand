@@ -87,7 +87,7 @@ export function Mark({ size = 64, tone = "color", accent = GOLD, title, ...rest 
   );
 }
 
-/** TEAMSTEAD alone, one colour. `height` in pixels. */
+/** TEAMSTEAD OPS alone, one colour. `height` in pixels. */
 export function Wordmark({ height = 16, title, ...rest }: SvgProps & Named & { height?: number }) {
   const [, , w, h] = ART.wordmark.viewBox.split(" ").map(Number);
   return (
@@ -119,7 +119,8 @@ export function Lockup({ layout = "horizontal", tagline = true, height = 40, ton
   return (
     <svg width={(height * w) / h} height={height} viewBox={art.viewBox} {...a11y(title)} {...rest}>
       {!mono && (a === GOLD || hasTagline) && <style>{STYLE}</style>}
-      <g transform={layout === "stacked" ? "translate(151 0)" : undefined}>
+      {/* Centred over the wordmark as in the stacked masters: 151 at the old 404-wide art, 226.07 now. */}
+      <g transform={layout === "stacked" ? `translate(${Math.round(((w - 102) / 2) * 100) / 100} 0)` : undefined}>
         <MarkShape ink="currentColor" accent={a} />
       </g>
       <path d={art.ink} fill="currentColor" />
