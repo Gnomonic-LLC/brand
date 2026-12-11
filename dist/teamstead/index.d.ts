@@ -24,7 +24,7 @@ export declare function Mark({ size, tone, accent, title, ...rest }: SvgProps & 
     tone?: "color" | "mono";
     accent?: string;
 }): import("react").JSX.Element;
-/** TEAMSTEAD alone, one colour. `height` in pixels. */
+/** TEAMSTEAD OPS alone, one colour. `height` in pixels. */
 export declare function Wordmark({ height, title, ...rest }: SvgProps & Named & {
     height?: number;
 }): import("react").JSX.Element;

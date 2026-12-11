@@ -6,7 +6,7 @@ icons and palettes. The admin console, the website and every app take their logo
 | Brand | Folder | Import |
 |---|---|---|
 | Gnomonic (the company) | `gnomonic/` | `@gnomonic/brand` or `@gnomonic/brand/gnomonic` |
-| Teamstead, by Gnomonic | `teamstead/` | `@gnomonic/brand/teamstead` |
+| Teamstead Ops, by Gnomonic | `teamstead/` | `@gnomonic/brand/teamstead` |
 
 Everything for a brand is in its one folder: the owner's asset pack as delivered (`svg/` master
 vector files, `png/` raster exports, `README.txt` with that brand's colours, type and rules) and
@@ -25,7 +25,7 @@ they follow light and dark mode. Every brand has the same four components:
 
 ```tsx
 import { Mark, Wordmark, Lockup, AppIcon } from "@gnomonic/brand";            // Gnomonic
-import { Mark, Wordmark, Lockup, AppIcon } from "@gnomonic/brand/teamstead";  // Teamstead
+import { Mark, Wordmark, Lockup, AppIcon } from "@gnomonic/brand/teamstead";  // Teamstead Ops
 
 <Mark size={28} title="Gnomonic" />   // the symbol
 <Wordmark height={16} />              // the name alone
@@ -52,7 +52,7 @@ The files are there too, for example `@gnomonic/brand/teamstead/svg/symbol/teams
 
 ```
 npx gnomonic-brand-icons                     # Gnomonic
-npx gnomonic-brand-icons --brand teamstead   # Teamstead; add a folder if it isn't ./app
+npx gnomonic-brand-icons --brand teamstead   # Teamstead Ops; add a folder if it isn't ./app
 ```
 
 ## Rules

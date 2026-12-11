@@ -47,7 +47,7 @@ test("Lockups match the lockup masters", () => {
     assert.equal(viewBox(out), viewBox(svg(file)), file);
     assert.deepEqual(shapes(out), shapes(svg(file)), file);
   }
-  assert.match(html(h(Lockup, { layout: "stacked" })), /translate\(151 0\)/);
+  assert.match(html(h(Lockup, { layout: "stacked" })), /translate\(226.07 0\)/);
 });
 
 test("AppIcon matches the app icon masters", () => {

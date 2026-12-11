@@ -45,7 +45,7 @@ export function Mark({ size = 64, tone = "color", accent = GOLD, title, ...rest 
     const a = tone === "mono" ? "currentColor" : accent;
     return (_jsxs("svg", { width: size, height: (size * 90) / 100, viewBox: "0 0 100 90", ...a11y(title), ...rest, children: [a === GOLD && _jsx("style", { children: STYLE }), _jsx(MarkShape, { ink: "currentColor", accent: a })] }));
 }
-/** TEAMSTEAD alone, one colour. `height` in pixels. */
+/** TEAMSTEAD OPS alone, one colour. `height` in pixels. */
 export function Wordmark({ height = 16, title, ...rest }) {
     const [, , w, h] = ART.wordmark.viewBox.split(" ").map(Number);
     return (_jsx("svg", { width: (height * w) / h, height: height, viewBox: ART.wordmark.viewBox, ...a11y(title), ...rest, children: _jsx("path", { d: ART.wordmark.ink, fill: "currentColor" }) }));
@@ -60,7 +60,7 @@ export function Lockup({ layout = "horizontal", tagline = true, height = 40, ton
     const mono = tone === "mono";
     const a = mono ? "currentColor" : accent;
     const hasTagline = "muted" in art;
-    return (_jsxs("svg", { width: (height * w) / h, height: height, viewBox: art.viewBox, ...a11y(title), ...rest, children: [!mono && (a === GOLD || hasTagline) && _jsx("style", { children: STYLE }), _jsx("g", { transform: layout === "stacked" ? "translate(151 0)" : undefined, children: _jsx(MarkShape, { ink: "currentColor", accent: a }) }), _jsx("path", { d: art.ink, fill: "currentColor" }), hasTagline && _jsx("path", { d: art.muted, ...paint(mono ? "currentColor" : MUTED) })] }));
+    return (_jsxs("svg", { width: (height * w) / h, height: height, viewBox: art.viewBox, ...a11y(title), ...rest, children: [!mono && (a === GOLD || hasTagline) && _jsx("style", { children: STYLE }), _jsx("g", { transform: layout === "stacked" ? `translate(${Math.round(((w - 102) / 2) * 100) / 100} 0)` : undefined, children: _jsx(MarkShape, { ink: "currentColor", accent: a }) }), _jsx("path", { d: art.ink, fill: "currentColor" }), hasTagline && _jsx("path", { d: art.muted, ...paint(mono ? "currentColor" : MUTED) })] }));
 }
 const ICONS = {
     dark: { bg: colors.iconTile, fg: colors.white, accent: colors.darkGold },
